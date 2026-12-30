@@ -7,7 +7,20 @@ from pathlib import Path
 import psutil
 
 BASE = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
-LIBRARY = BASE.parent / "GameLauncher" / "library.json"
+
+
+def find_library(base):
+    """Newest Kestrel Launcher library.json in the sibling and common install folders."""
+    names = ("KestrelLauncher", "GameLauncher")
+    roots = (base.parent, Path(base.anchor) / "Games", Path(base.anchor))
+    found = [root / name / "library.json" for root in roots for name in names]
+    for name in names:  # Windows "Extract All" nests each zip in a folder of its own
+        found += base.parent.parent.glob(f"{name}*/{name}/library.json")
+    found = [p for p in found if p.is_file()]
+    return max(found, key=lambda p: p.stat().st_mtime) if found else base.parent / names[0] / "library.json"
+
+
+LIBRARY = find_library(BASE)
 CPUS = list(range(psutil.cpu_count()))
 LAST4 = CPUS[-4:]
 PROTECTED = {"system", "system idle process", "registry", "memory compression", "secure system",
