@@ -6,6 +6,8 @@
 
 Open-source process and gaming performance optimizer for Windows 11.
 
+<p align="center"><img src="demo.gif" width="960" alt="KestrelBoost demo"></p>
+
 **[Download Windows 64-bit `.exe` (No Python Required)](https://github.com/runhavocc/kestrel-boost/releases/latest)**
 
 Extract the zip. To link the suite apps, extract every zip into the same parent folder. The build is unsigned, so SmartScreen may warn: choose **More info**, then **Run anyway**.
@@ -35,6 +37,12 @@ Open-source Windows 11 process and gaming performance optimizer (GPL-3.0-or-late
 - Trimming frees working sets, which Windows may page back in; it does not guarantee more FPS.
 - A library entry that is only a launcher stub won't match the real game process: add the game's own `.exe`.
 - Closing the window keeps it in the tray. Quit from the tray to restore everything. If it is force-killed, the power plan is restored at next start; priorities and affinity reset when those apps restart.
+
+## FAQ
+
+### Why does Windows SmartScreen warn on the `.exe`?
+
+The builds are unsigned. Code-signing certificates typically cost $100-300+ a year, and this is a free open-source project. SmartScreen warns about unsigned or little-known downloads; choose **More info**, then **Run anyway**. The full Python source code is in this repository, so you can read it or run the app from source instead.
 
 ## Why This vs. Paid/Bloated Apps
 
